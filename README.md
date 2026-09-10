@@ -1,7 +1,7 @@
 # kmod-amneziawg for NanoPi R5C (FriendlyWRT, kernel 6.1.141)
 
 Out-of-tree build of the **upstream** [AmneziaWG kernel module](https://github.com/amnezia-vpn/amneziawg-linux-kernel-module)
-(`amneziawg.ko`, version `1.0.20260611`, **with `I1`/CPS support**) for the
+(`amneziawg.ko`, version `3.1.20260906`, **with `I1`/CPS support**) for the
 **FriendlyElec vendor kernel `6.1.141`** that ships on the NanoPi R5C
 (RK3568, `aarch64`) running FriendlyWRT.
 
@@ -42,7 +42,7 @@ This repo builds a module that **loads cleanly and accepts `I1`**.
 
 ```sh
 ./build.sh        # downloads kernel, prepares tree, builds module, makes .ipk
-# result: dist/kmod-amneziawg_1.0.20260611-r1_aarch64_generic.ipk
+# result: dist/kmod-amneziawg_3.1.20260906-r1_aarch64_generic.ipk
 ```
 
 Overridable via env: `AWG_REF`, `AWG_VERSION`, `KERNEL_BRANCH`, `KREL`,
@@ -68,7 +68,7 @@ opkg install --force-depends kmod-amneziawg
 ### From a downloaded .ipk
 
 ```sh
-opkg install --force-depends kmod-amneziawg_1.0.20260611-r1_aarch64_generic.ipk
+opkg install --force-depends kmod-amneziawg_3.1.20260906-r1_aarch64_generic.ipk
 ```
 
 `--force-depends` is required because opkg's DB lists kernel `6.6.110` while the
