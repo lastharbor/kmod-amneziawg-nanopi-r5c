@@ -13,8 +13,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 KREL="${KREL:-6.1.141}"
-AWG_VERSION="${AWG_VERSION:-1.0.20260611}"
-PKG_RELEASE="${PKG_RELEASE:-1}"
+AWG_VERSION="${AWG_VERSION:-3.1.20260906}"
+PKG_RELEASE="${PKG_RELEASE:-2}"
 ARCH_PKG="${ARCH_PKG:-aarch64_generic}"
 KO="${KO:-$ROOT/build/amneziawg.ko}"
 OUT="${OUT:-$ROOT/dist}"
@@ -34,6 +34,8 @@ sed "s/^KREL=.*/KREL=\"$KREL\"/" "$ROOT/files/etc/init.d/amneziawg" > "$T/data/e
 chmod 0755 "$T/data/etc/init.d/amneziawg"
 
 ISIZE="$(du -sb "$T/data" | cut -f1)"
+# Keep Description on ONE line — multiline control breaks /usr/lib/opkg/status
+# and LuCI package version display on this image.
 cat > "$T/control/control" <<EOF
 Package: kmod-amneziawg
 Version: $VER
@@ -41,10 +43,7 @@ Source: amnezia-vpn/amneziawg-linux-kernel-module
 Section: kernel
 Architecture: $ARCH_PKG
 Installed-Size: $ISIZE
-Description: AmneziaWG kernel module $AWG_VERSION for FriendlyWRT
- kernel $KREL on NanoPi R5C (RK3568). Built out-of-tree against the
- FriendlyElec vendor kernel; loaded via /etc/init.d/amneziawg because
- depmod segfaults on this image.
+Description: AmneziaWG $AWG_VERSION for FriendlyWRT kernel $KREL (NanoPi R5C)
 EOF
 
 cat > "$T/control/conffiles" <<EOF

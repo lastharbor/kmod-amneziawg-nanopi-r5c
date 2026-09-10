@@ -42,7 +42,7 @@ This repo builds a module that **loads cleanly and accepts `I1`**.
 
 ```sh
 ./build.sh        # downloads kernel, prepares tree, builds module, makes .ipk
-# result: dist/kmod-amneziawg_3.1.20260906-r1_aarch64_generic.ipk
+# result: dist/kmod-amneziawg_3.1.20260906-r2_aarch64_generic.ipk
 ```
 
 Overridable via env: `AWG_REF`, `AWG_VERSION`, `KERNEL_BRANCH`, `KREL`,
@@ -68,7 +68,7 @@ opkg install --force-depends kmod-amneziawg
 ### From a downloaded .ipk
 
 ```sh
-opkg install --force-depends kmod-amneziawg_3.1.20260906-r1_aarch64_generic.ipk
+opkg install --force-depends kmod-amneziawg_3.1.20260906-r2_aarch64_generic.ipk
 ```
 
 `--force-depends` is required because opkg's DB lists kernel `6.6.110` while the
