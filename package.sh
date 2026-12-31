@@ -13,8 +13,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 KREL="${KREL:-6.1.141}"
-AWG_VERSION="${AWG_VERSION:-3.1.20260906}"
-PKG_RELEASE="${PKG_RELEASE:-2}"
+AWG_VERSION="${AWG_VERSION:-3.1.20261113}"
+PKG_RELEASE="${PKG_RELEASE:-1}"
 ARCH_PKG="${ARCH_PKG:-aarch64_generic}"
 KO="${KO:-$ROOT/build/amneziawg.ko}"
 OUT="${OUT:-$ROOT/dist}"
